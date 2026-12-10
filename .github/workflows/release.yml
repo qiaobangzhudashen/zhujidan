@@ -1,7 +1,7 @@
 name: Publish signed update directory
 on:
   push:
-    branches: ["release-staging/v1.2.1"]
+    branches: ["release-staging/v1.2.2"]
 permissions:
   contents: write
 jobs:
@@ -11,18 +11,18 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
     steps:
-      - name: Fetch release staging commit
-        shell: bash
+      - name: Fetch and verify release artifacts
         run: |
           set -euo pipefail
           git init .
           git fetch --depth 1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
           git checkout --detach FETCH_HEAD
-          git ls-remote "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" refs/tags/files-v1.2.1 | grep -F "$GITHUB_SHA"
-      - name: Verify and publish update directory
-        shell: bash
+          git ls-remote "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" refs/tags/files-v1.2.2 | grep -F "$GITHUB_SHA"
+          sed 's/\r$//' SHA256SUMS | sha256sum --check
+      - name: Publish release
         run: |
           set -euo pipefail
-          sha256sum --check SHA256SUMS || { echo "::error::Release checksums failed"; exit 1; }
-          gh release create v1.2.1 assets/catalog.json --target 1e54dd855ea105de3abc8caccdcf4c95dd82f02f --title "筑基蛋盒子 1.2.1 在线更新" --notes-file RELEASE.md --draft || { echo "::error::GitHub release creation failed"; exit 1; }
-          gh release edit v1.2.1 --draft=false --latest || { echo "::error::GitHub release publication failed"; exit 1; }
+          shopt -s nullglob
+          attachments=(assets/catalog.json assets/*.zip assets/*.png assets/*.jpg)
+          gh release create v1.2.2 "${attachments[@]}" --target 1e54dd855ea105de3abc8caccdcf4c95dd82f02f --title "筑基蛋盒子 v1.2.2 在线更新" --notes-file RELEASE.md --draft
+          gh release edit v1.2.2 --draft=false --latest
