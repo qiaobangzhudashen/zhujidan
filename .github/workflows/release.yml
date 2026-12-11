@@ -1,7 +1,7 @@
 name: Publish signed update directory
 on:
   push:
-    branches: ["release-staging/v1.2.6"]
+    branches: ["release-staging/v1.2.7"]
 permissions:
   contents: write
 jobs:
@@ -17,12 +17,12 @@ jobs:
           git init .
           git fetch --depth 1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
           git checkout --detach FETCH_HEAD
-          git ls-remote "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" refs/tags/files-v1.2.6 | grep -F "$GITHUB_SHA"
+          git ls-remote "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" refs/tags/files-v1.2.7 | grep -F "$GITHUB_SHA"
           sed 's/\r$//' SHA256SUMS | sha256sum --check
       - name: Publish release
         run: |
           set -euo pipefail
           shopt -s nullglob
           attachments=(assets/catalog.json assets/*.zip assets/*.png assets/*.jpg)
-          gh release create v1.2.6 "${attachments[@]}" --target 1e54dd855ea105de3abc8caccdcf4c95dd82f02f --title "筑基蛋盒子 v1.2.6 在线更新" --notes-file RELEASE.md --draft
-          gh release edit v1.2.6 --draft=false --latest
+          gh release create v1.2.7 "${attachments[@]}" --target 1e54dd855ea105de3abc8caccdcf4c95dd82f02f --title "筑基蛋盒子 v1.2.7 在线更新" --notes-file RELEASE.md --draft
+          gh release edit v1.2.7 --draft=false --latest
