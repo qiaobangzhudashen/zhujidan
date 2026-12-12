@@ -1,1 +1,1 @@
-筑基蛋盒子 v1.2.15 在线更新：《Dreadmiles》模块升级至 v0.1.2，将 ApplyModifier/RemoveModifier 及核心局内调用全部改为直调原生 methodPointer（绕过 Unity 6.6 IL2CPP 缺失 invoker_method 导致的跳 NULL 崩溃），并动态解析 StatModifier 结构体偏移与 Stat.Value 字段。
+筑基蛋盒子 v1.2.16 在线更新：《Dreadmiles》模块升级至 v0.1.3，对照 GameAssembly.dll 0x18051c740 反汇编修正为直接实例化 PlayerStatsModifierEffect / WeaponStatsModifierEffect 并调用原生 Apply/Remove(em, player, weapon, sourceId)，彻底解决开启经验倍率与超大拾取范围崩溃问题。
