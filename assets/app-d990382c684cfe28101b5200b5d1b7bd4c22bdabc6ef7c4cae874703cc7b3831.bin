@@ -7,7 +7,7 @@
   "targets": {
     ".NETCoreApp,Version=v9.0": {},
     ".NETCoreApp,Version=v9.0/win-x64": {
-      "ZhujidanHub/1.2.4": {
+      "ZhujidanHub/1.2.5": {
         "dependencies": {
           "UGM.Hub.Contracts": "1.0.0",
           "UGM.Hub.Protocol": "1.0.0",
@@ -964,7 +964,7 @@
     }
   },
   "libraries": {
-    "ZhujidanHub/1.2.4": {
+    "ZhujidanHub/1.2.5": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
