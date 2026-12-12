@@ -1,1 +1,1 @@
-筑基蛋盒子 v1.2.16 在线更新：《Dreadmiles》模块升级至 v0.1.3，对照 GameAssembly.dll 0x18051c740 反汇编修正为直接实例化 PlayerStatsModifierEffect / WeaponStatsModifierEffect 并调用原生 Apply/Remove(em, player, weapon, sourceId)，彻底解决开启经验倍率与超大拾取范围崩溃问题。
+筑基蛋盒子 v1.2.17 在线更新：《Dreadmiles》模块升级至 v0.1.4：无敌新增 ApplyCore 拦截与满血锁定（不再掉血）；超高斩杀升级为真·一击秒杀（全武器/部署物 100000x + 满斩杀）；修复经验获取倍率（改用 AddBase 兼容 0/1 基础值）与攻击/爆炸范围倍率（接入 ProjectileStatsModifierEffect 同步放大射程、投射物半径与爆炸半径）。
