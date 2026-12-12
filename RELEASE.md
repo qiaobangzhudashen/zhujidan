@@ -1,1 +1,1 @@
-筑基蛋盒子 v1.2.14 在线更新：《Dreadmiles》模块升级至 v0.1.1，修复 ApplyModifier/RemoveModifier 的 EntityManager 传参导致的开启属性修饰器卡死崩溃问题，修复营地当日瓶盖（DayBuild.Lids）与局内瓶盖（ModifyLid）修改及遗物局内添加参数。
+筑基蛋盒子 v1.2.15 在线更新：《Dreadmiles》模块升级至 v0.1.2，将 ApplyModifier/RemoveModifier 及核心局内调用全部改为直调原生 methodPointer（绕过 Unity 6.6 IL2CPP 缺失 invoker_method 导致的跳 NULL 崩溃），并动态解析 StatModifier 结构体偏移与 Stat.Value 字段。
