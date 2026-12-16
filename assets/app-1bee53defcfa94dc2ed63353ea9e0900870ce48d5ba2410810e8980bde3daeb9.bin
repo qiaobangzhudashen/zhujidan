@@ -7,10 +7,11 @@
   "targets": {
     ".NETCoreApp,Version=v9.0": {},
     ".NETCoreApp,Version=v9.0/win-x64": {
-      "ZhujidanHub/1.2.13": {
+      "ZhujidanHub/1.2.14": {
         "dependencies": {
           "UGM.Hub.Contracts": "1.0.0",
           "UGM.Hub.Protocol": "1.0.0",
+          "UGM.Hub.ThemeAssets": "1.0.0",
           "runtimepack.Microsoft.NETCore.App.Runtime.win-x64": "9.0.18",
           "runtimepack.Microsoft.WindowsDesktop.App.Runtime.win-x64": "9.0.18"
         },
@@ -960,11 +961,19 @@
             "fileVersion": "1.0.0.0"
           }
         }
+      },
+      "UGM.Hub.ThemeAssets/1.0.0": {
+        "runtime": {
+          "UGM.Hub.ThemeAssets.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
       }
     }
   },
   "libraries": {
-    "ZhujidanHub/1.2.13": {
+    "ZhujidanHub/1.2.14": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
@@ -985,6 +994,11 @@
       "sha512": ""
     },
     "UGM.Hub.Protocol/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "UGM.Hub.ThemeAssets/1.0.0": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
